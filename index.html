@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Moto Garage - Your Virtual Motorcycle Collection</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header>
+        <h1>Moto Garage by ZingDuong</h1>
+        <p>Your personal virtual garage for motorcycle dreams</p>
+    </header>
+
+    <nav>
+        <button id="homeBtn" class="nav-btn active">Home</button>
+        <button id="compareBtn" class="nav-btn">Compare</button>
+        <button id="favoritesBtn" class="nav-btn">Dream Garage</button>
+        <button id="maintenanceBtn" class="nav-btn">Maintenance</button>
+        <button id="remindersBtn" class="nav-btn">Reminders</button>
+    </nav>
+
+    <main>
+        <section id="homeSection">
+            <div id="filters">
+                <h2>Filter Bikes</h2>
+                <div class="filter-buttons">
+                    <button class="filter-btn active" data-type="all">All</button>
+                    <button class="filter-btn" data-type="sport">Sport</button>
+                    <button class="filter-btn" data-type="naked">Naked</button>
+                    <button class="filter-btn" data-type="cruiser">Cruiser</button>
+                    <button class="filter-btn" data-type="adv">ADV</button>
+                    <button class="filter-btn" data-type="scooter">Scooter</button>
+                    <button class="filter-btn" data-type="underbone">Underbone</button>
+                    <button class="filter-btn" data-type="classic">Classic</button>
+                </div>
+            </div>
+
+            <div id="bikeOfDay">
+                <h2>Bike of the Day</h2>
+                <div id="bikeOfDayCard" class="bike-card"></div>
+                <button id="newBikeOfDay">Get New Bike</button>
+            </div>
+
+            <div id="bikeGrid"></div>
+        </section>
+
+        <section id="compareSection" class="hidden">
+            <h2>Compare Bikes</h2>
+            <div id="compareContainer">
+                <div id="compareBike1" class="compare-bike"></div>
+                <div id="compareBike2" class="compare-bike"></div>
+            </div>
+            <button id="clearCompare">Clear Comparison</button>
+        </section>
+
+        <section id="favoritesSection" class="hidden">
+            <h2>Dream Garage</h2>
+            <div id="favoritesGrid"></div>
+        </section>
+
+        <section id="maintenanceSection" class="hidden">
+            <h2>Maintenance Checklist</h2>
+            <div id="maintenanceForm">
+                <label for="bikeName">Bike Name:</label>
+                <input type="text" id="bikeName" placeholder="Enter your bike's name">
+                <label for="currentOdometer">Current Odometer (kilometres):</label>
+                <input type="number" id="currentOdometer" placeholder="0">
+                <button id="saveBike">Save Bike</button>
+            </div>
+            <div id="maintenanceChecklist"></div>
+        </section>
+
+        <section id="remindersSection" class="hidden">
+            <h2>Odometer Reminders</h2>
+            <div id="remindersList"></div>
+            <button id="addReminder">Add Reminder</button>
+        </section>
+    </main>
+
+    <script src="js/bikes.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
