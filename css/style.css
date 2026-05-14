@@ -1,0 +1,367 @@
+/* Moto Garage - Dark Garage Theme */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    background: linear-gradient(135deg, #071e3d 0%, #0d3b6f 50%, #0b79c1 100%);
+    color: #e8fbff;
+    min-height: 100vh;
+    background-image: 
+        radial-gradient(circle at 20% 80%, rgba(190, 245, 255, 0.08) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(140, 229, 255, 0.08) 0%, transparent 50%),
+        radial-gradient(circle at 40% 40%, rgba(167, 242, 249, 0.08) 0%, transparent 50%);
+}
+
+header {
+    text-align: center;
+    padding: 2rem;
+    background: linear-gradient(90deg, #0c4a6e 0%, #0369a1 50%, #0891b2 100%);
+    box-shadow: 0 0 30px rgba(14, 165, 233, 0.25);
+    border-bottom: 2px solid #7dd3fc;
+}
+
+header h1 {
+    font-size: 3rem;
+    color: #cbeafe;
+    text-shadow: 0 0 12px rgba(125, 211, 252, 0.7);
+}
+
+header p {
+    font-size: 1.2rem;
+    margin-top: 0.5rem;
+    color: #dbeafe;
+}
+
+nav {
+    display: flex;
+    justify-content: center;
+    padding: 1rem;
+    background: rgba(3, 105, 161, 0.85);
+    border-bottom: 1px solid rgba(125, 211, 252, 0.4);
+    backdrop-filter: blur(10px);
+}
+
+.nav-btn {
+    background: rgba(15, 118, 189, 0.95);
+    color: #e8fbff;
+    border: 1px solid rgba(125, 211, 252, 0.4);
+    padding: 0.65rem 1.2rem;
+    margin: 0 0.4rem;
+    cursor: pointer;
+    transition: transform 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
+    border-radius: 999px;
+    font-weight: 600;
+}
+
+.nav-btn:hover, .nav-btn.active {
+    background: #7dd3fc;
+    color: #0f172a;
+    box-shadow: 0 10px 25px rgba(125, 211, 252, 0.3);
+    transform: translateY(-2px);
+}
+
+main {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2rem;
+}
+
+section {
+    margin-bottom: 2rem;
+}
+
+.hidden {
+    display: none;
+}
+
+h2 {
+    color: #7dd3fc;
+    margin-bottom: 1rem;
+    text-shadow: 0 0 8px rgba(125, 211, 252, 0.3);
+}
+
+/* Filters */
+#filters {
+    margin-bottom: 2rem;
+}
+
+.filter-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.filter-btn {
+    background: #333;
+    color: #e0e0e0;
+    border: 1px solid #555;
+    padding: 0.5rem 1rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border-radius: 5px;
+}
+
+.filter-btn:hover, .filter-btn.active {
+    background: #7dd3fc;
+    color: #0f172a;
+    box-shadow: 0 0 12px rgba(125, 211, 252, 0.4);
+}
+
+/* Bike Cards */
+#bikeGrid, #favoritesGrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1rem;
+}
+
+.bike-card {
+    background: linear-gradient(145deg, rgba(5, 54, 88, 0.95), rgba(6, 78, 136, 0.9));
+    border: 1px solid rgba(125, 211, 252, 0.25);
+    border-radius: 16px;
+    padding: 1rem;
+    box-shadow: 0 10px 25px rgba(12, 67, 115, 0.35);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    position: relative;
+}
+
+.bike-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 16px 30px rgba(14, 165, 233, 0.25);
+}
+
+.bike-card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 14px;
+    margin-bottom: 1rem;
+}
+
+.bike-card h3 {
+    color: #bef264;
+    margin-bottom: 0.5rem;
+}
+
+.bike-card p {
+    margin-bottom: 0.5rem;
+    font-size: 0.95rem;
+}
+
+.bike-card .specs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+}
+
+.bike-card .actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.bike-card button,
+#maintenanceForm button,
+.reminder-item button {
+    background: linear-gradient(135deg, #22d3ee, #38bdf8);
+    color: #0f172a;
+    border: none;
+    padding: 0.75rem 1rem;
+    cursor: pointer;
+    border-radius: 999px;
+    transition: transform 0.2s ease, background 0.3s ease, box-shadow 0.3s ease;
+    box-shadow: 0 8px 20px rgba(56, 189, 248, 0.2);
+    font-weight: 700;
+}
+
+.bike-card button:hover,
+#maintenanceForm button:hover,
+.reminder-item button:hover {
+    background: linear-gradient(135deg, #7dd3fc, #38bdf8);
+    transform: translateY(-1px);
+    box-shadow: 0 12px 28px rgba(56, 189, 248, 0.3);
+}
+
+/* Bike of the Day */
+#bikeOfDay {
+    margin-bottom: 2rem;
+    text-align: center;
+}
+
+#bikeOfDayCard {
+    margin-bottom: 1rem;
+}
+
+/* Compare Section */
+#compareContainer {
+    display: flex;
+    justify-content: space-between;
+    gap: 2rem;
+    margin-bottom: 2rem;
+}
+
+.compare-bike {
+    flex: 1;
+    background: linear-gradient(145deg, rgba(6, 78, 136, 0.95), rgba(8, 145, 178, 0.9));
+    border: 1px solid rgba(125, 211, 252, 0.2);
+    border-radius: 14px;
+    padding: 1rem;
+    box-shadow: 0 6px 14px rgba(12, 67, 115, 0.35);
+}
+
+.compare-bike h3 {
+    color: #cffafe;
+    margin-bottom: 1rem;
+}
+
+.compare-bike .specs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.5rem;
+}
+
+/* Maintenance Section */
+#maintenanceForm {
+    background: rgba(7, 34, 61, 0.9);
+    padding: 1rem;
+    border-radius: 14px;
+    margin-bottom: 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+#maintenanceForm label {
+    font-weight: bold;
+    color: #7dd3fc;
+}
+
+#maintenanceForm input {
+    padding: 0.75rem;
+    border: 1px solid rgba(125, 211, 252, 0.3);
+    border-radius: 12px;
+    background: rgba(10, 34, 58, 0.95);
+    color: #e8fbff;
+}
+
+#maintenanceForm button {
+    background: linear-gradient(135deg, #22d3ee, #38bdf8);
+    color: #0f172a;
+    border: none;
+    padding: 0.75rem 1rem;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: transform 0.2s ease, background 0.3s ease, box-shadow 0.3s ease;
+    box-shadow: 0 8px 20px rgba(56, 189, 248, 0.2);
+}
+
+#maintenanceForm button:hover {
+    background: linear-gradient(135deg, #7dd3fc, #38bdf8);
+    transform: translateY(-1px);
+    box-shadow: 0 12px 28px rgba(56, 189, 248, 0.3);
+}
+
+#maintenanceChecklist {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 1rem;
+}
+
+.maintenance-item {
+    background: rgba(5, 54, 88, 0.9);
+    padding: 1rem;
+    border-radius: 14px;
+    border-left: 4px solid #7dd3fc;
+}
+
+.maintenance-item.completed {
+    border-left-color: #22c55e;
+    opacity: 0.85;
+}
+
+.maintenance-item h4 {
+    color: #c7f9fe;
+    margin-bottom: 0.5rem;
+}
+
+.maintenance-item p {
+    margin-bottom: 0.5rem;
+    font-size: 0.9rem;
+}
+
+.maintenance-item input[type="checkbox"] {
+    margin-right: 0.5rem;
+}
+
+/* Reminders Section */
+#remindersList {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1rem;
+    margin-bottom: 2rem;
+}
+
+.reminder-item {
+    background: rgba(7, 33, 60, 0.95);
+    padding: 1rem;
+    border-radius: 14px;
+    border-left: 4px solid #7dd3fc;
+}
+
+.reminder-item.overdue {
+    border-left-color: #fb7185;
+    animation: pulse 1s infinite;
+}
+
+@keyframes pulse {
+    0% { box-shadow: 0 0 0 0 rgba(251, 113, 133, 0.35); }
+    70% { box-shadow: 0 0 0 10px rgba(251, 113, 133, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(251, 113, 133, 0); }
+}
+
+.reminder-item h4 {
+    color: #cffafe;
+    margin-bottom: 0.5rem;
+}
+
+.reminder-item p {
+    margin-bottom: 0.5rem;
+    font-size: 0.9rem;
+}
+
+.reminder-item button {
+    background: linear-gradient(135deg, #22d3ee, #38bdf8);
+    color: #0f172a;
+    border: none;
+    padding: 0.75rem 1rem;
+    cursor: pointer;
+    border-radius: 999px;
+    transition: transform 0.2s ease, background 0.3s ease, box-shadow 0.3s ease;
+    box-shadow: 0 8px 20px rgba(56, 189, 248, 0.2);
+}
+
+.reminder-item button:hover {
+    background: linear-gradient(135deg, #7dd3fc, #38bdf8);
+    transform: translateY(-1px);
+    box-shadow: 0 12px 28px rgba(56, 189, 248, 0.3);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    #compareContainer {
+        flex-direction: column;
+    }
+    
+    .filter-buttons {
+        justify-content: center;
+    }
+    
+    nav {
+        flex-wrap: wrap;
+    }
+}
